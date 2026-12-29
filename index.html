@@ -3,6 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b9b74">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ميكروباص بورسعيد">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%20%22%D9%85%D9%8A%D9%83%D8%B1%D9%88%D8%A8%D8%A7%D8%B5%20%D8%A8%D9%88%D8%B1%D8%B3%D8%B9%D9%8A%D8%AF%20%E2%80%94%20Microbus%20Port%20Said%22%2C%20%22short_name%22%3A%20%22%D9%85%D9%8A%D9%83%D8%B1%D9%88%D8%A8%D8%A7%D8%B5%20%D8%A8%D9%88%D8%B1%D8%B3%D8%B9%D9%8A%D8%AF%22%2C%20%22start_url%22%3A%20%22.%22%2C%20%22scope%22%3A%20%22.%22%2C%20%22display%22%3A%20%22standalone%22%2C%20%22dir%22%3A%20%22rtl%22%2C%20%22lang%22%3A%20%22ar%22%2C%20%22background_color%22%3A%20%22%2312233f%22%2C%20%22theme_color%22%3A%20%22%230b9b74%22%2C%20%22icons%22%3A%20%5B%7B%22src%22%3A%20%22logo.svg%22%2C%20%22sizes%22%3A%20%22any%22%2C%20%22type%22%3A%20%22image/svg%2Bxml%22%2C%20%22purpose%22%3A%20%22any%22%7D%5D%7D">
+<link rel="apple-touch-icon" href="logo.svg">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("mb-theme")||"light"}catch(e){}</script>
 <title>ميكروباص بورسعيد — Microbus Port Said</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23079b8a%22%2F%3E%3Crect%20x%3D%2224%22%20y%3D%229%22%20width%3D%2216%22%20height%3D%225%22%20rx%3D%222.5%22%20fill%3D%22%23ffb703%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%2215%22%20width%3D%2238%22%20height%3D%2234%22%20rx%3D%227%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2217%22%20y%3D%2220%22%20width%3D%2213%22%20height%3D%2211%22%20rx%3D%222%22%20fill%3D%22%23a8dbe8%22%2F%3E%3Crect%20x%3D%2234%22%20y%3D%2220%22%20width%3D%2213%22%20height%3D%2211%22%20rx%3D%222%22%20fill%3D%22%23a8dbe8%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2240%22%20r%3D%224%22%20fill%3D%22%23ffb703%22%2F%3E%3Ccircle%20cx%3D%2220%22%20cy%3D%2240%22%20r%3D%221.6%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2240%22%20r%3D%224%22%20fill%3D%22%23ffb703%22%2F%3E%3Ccircle%20cx%3D%2244%22%20cy%3D%2240%22%20r%3D%221.6%22%20fill%3D%22%23fff%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%2245%22%20width%3D%2210%22%20height%3D%224%22%20rx%3D%222%22%20fill%3D%22%2312233f%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2250%22%20width%3D%2210%22%20height%3D%226%22%20rx%3D%222%22%20fill%3D%22%2312233f%22%2F%3E%3Crect%20x%3D%2240%22%20y%3D%2250%22%20width%3D%2210%22%20height%3D%226%22%20rx%3D%222%22%20fill%3D%22%2312233f%22%2F%3E%3C%2Fsvg%3E">
 <style>
@@ -64,12 +71,52 @@ th{color:#64748f}.fare{font-weight:900;color:#08785a;white-space:nowrap}
 #routeSearch{width:100%;margin-bottom:12px}
 footer{max-width:1180px;margin:auto;padding:0 20px 28px;color:#64748f;font-size:13px;line-height:1.7}
 @media(max-width:850px){.wrap{grid-template-columns:1fr}.selects{grid-template-columns:1fr}.selects button{width:100%}#chat{height:390px}}
+textarea{flex:1;min-width:0;padding:14px;border:1px solid #d5e0ec;border-radius:14px;font-size:16px;background:#fff;color:#12233f;font-family:inherit;resize:vertical}
+.headbtns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.headbtns button{background:#1d3557;color:#fff;padding:10px 14px;font-size:14px}
+#netStatus{font-size:13px;font-weight:800;background:#1d3557;color:#bfe8d8;border-radius:99px;padding:9px 13px}
+#netStatus.off{color:#ffd166}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.toolbar button{flex:1;min-width:130px}
+.favbox{background:#f4f7fb;border:1px solid #e2eaf3;border-radius:16px;padding:12px;margin-top:12px}
+.favbox h3{margin:0 0 8px}
+.favchips{display:flex;flex-wrap:wrap;gap:7px}
+.favchip{background:#fff;border:2px solid #cfdceb;color:#12233f;padding:9px 13px;border-radius:99px;font-weight:800;font-size:14px}
+.favchip.set{border-color:#0b9b74}
+.favchip .del{color:#e11d48;margin-right:4px}
+.favedit{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:10px}
+.favedit input,.favedit select{padding:11px;font-size:14px}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.formgrid .wide{grid-column:1/-1}
+label.fl{display:block;font-weight:800;font-size:14px;margin-bottom:6px}
+@media(max-width:850px){.favedit{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}}
+/* ---------- Night mode ---------- */
+html[data-theme="dark"] body{background:#0b1526;color:#e8eef7}
+html[data-theme="dark"] .card,html[data-theme="dark"] .hero{background:#132238;border-color:#24385a;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+html[data-theme="dark"] .tabs{background:#0b1526}
+html[data-theme="dark"] .tab{background:#132238;color:#e8eef7;border-color:#2c4568}
+html[data-theme="dark"] .tab.active{background:#0b9b74;color:#fff;border-color:#0b9b74}
+html[data-theme="dark"] .muted,html[data-theme="dark"] .stops,html[data-theme="dark"] footer,html[data-theme="dark"] .legend,html[data-theme="dark"] th{color:#9db1cc}
+html[data-theme="dark"] .bot{background:#1d3557;color:#e8eef7}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#0f1e35;color:#e8eef7;border-color:#2c4568}
+html[data-theme="dark"] .chip,html[data-theme="dark"] .favchip{background:#0f1e35;color:#e8eef7;border-color:#2c4568}
+html[data-theme="dark"] .favchip.set{border-color:#0b9b74}
+html[data-theme="dark"] button.ghost{background:#1d3557;color:#e8eef7}
+html[data-theme="dark"] .route{border-color:#24385a}
+html[data-theme="dark"] td,html[data-theme="dark"] th{border-bottom-color:#24385a}
+html[data-theme="dark"] .lineLegend span{background:#0f1e35;border-color:#24385a;color:#e8eef7}
+html[data-theme="dark"] .answerBox{background:#0d2b23;border-color:#14532d;color:#e8eef7}
+html[data-theme="dark"] .favbox{background:#0f1e35;border-color:#24385a}
+html[data-theme="dark"] .pill{background:#0d2b23;color:#5eead4}
+html[data-theme="dark"] .pill.warn{background:#3a2c07;color:#ffd166}
+html[data-theme="dark"] #mapWrap{filter:brightness(.82) saturate(.9)}
+
 </style>
 </head>
 <body>
 <header>
   <div><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#079b8a"/><rect x="24" y="9" width="16" height="5" rx="2.5" fill="#ffb703"/><rect x="13" y="15" width="38" height="34" rx="7" fill="#fff"/><rect x="17" y="20" width="13" height="11" rx="2" fill="#a8dbe8"/><rect x="34" y="20" width="13" height="11" rx="2" fill="#a8dbe8"/><circle cx="20" cy="40" r="4" fill="#ffb703"/><circle cx="20" cy="40" r="1.6" fill="#fff"/><circle cx="44" cy="40" r="4" fill="#ffb703"/><circle cx="44" cy="40" r="1.6" fill="#fff"/><rect x="27" y="45" width="10" height="4" rx="2" fill="#12233f"/><rect x="14" y="50" width="10" height="6" rx="2" fill="#12233f"/><rect x="40" y="50" width="10" height="6" rx="2" fill="#12233f"/></svg><span>ميكروباص بورسعيد</span></div><div class="sub">Microbus Port Said · وفّر بدل التاكسي · Save vs taxi</div></div>
-  <div class="pill">الأجرة داخل بورسعيد: 6 جنيه</div>
+  <div class="headbtns"><span id="netStatus">🟢 متصل</span><button id="installBtn" style="display:none">📲 ثبّت التطبيق</button><button id="themeBtn" title="Night mode">🌙 وضع ليلي</button><div class="pill">الأجرة داخل بورسعيد: 6 جنيه</div></div>
 </header>
 
 <main class="wrap">
@@ -80,6 +127,7 @@ footer{max-width:1180px;margin:auto;padding:0 20px 28px;color:#64748f;font-size:
       <span class="pill">🚌 ميكروباص: 6 جنيه</span>
       <span class="pill warn">🚕 تاكسي: 22 – 33 جنيه</span>
       <span class="pill">💰 توفير لحد 27 جنيه في المشوار</span>
+      <span class="pill">📴 بيشتغل من غير نت بعد ما يفتح مرة</span>
     </div>
   </section>
 
@@ -88,10 +136,30 @@ footer{max-width:1180px;margin:auto;padding:0 20px 28px;color:#64748f;font-size:
     <button class="tab" data-view="ai">🤖 المساعد الذكي</button>
     <button class="tab" data-view="routes">🚌 كل الخطوط والروتس</button>
     <button class="tab" data-view="fares">💵 الأجرة</button>
+    <button class="tab" data-view="report">⚠️ بلّغ عن غلطة</button>
   </nav>
 
   <section class="card" id="sec-ai" aria-label="AI assistant">
     <h2>🤖 مساعد الميكروباص</h2>
+    <div class="toolbar">
+      <button id="gpsBtn">📍 أنا هنا (GPS)</button>
+      <button id="shareWa" class="alt">📲 شارك المشوار واتساب</button>
+      <button id="shareCopy" class="ghost">📋 انسخ المشوار</button>
+      <button id="shareNative" class="ghost" style="display:none">🔗 مشاركة</button>
+    </div>
+    <div class="favbox">
+      <h3>⭐ أماكني المفضلة</h3>
+      <div class="favchips" id="favChips"></div>
+      <div class="favedit">
+        <select id="favSlot" aria-label="Favourite slot">
+          <option value="home">🏠 البيت</option><option value="school">🎓 المدرسة / الجامعة</option><option value="work">💼 الشغل</option><option value="custom">➕ مكان جديد…</option>
+        </select>
+        <input id="favName" placeholder="اسم المكان (للمكان الجديد بس)" style="display:none">
+        <select id="favPlace" aria-label="Favourite place"></select>
+        <button id="favSave">💾 احفظ</button>
+      </div>
+      <p class="muted" style="margin:8px 0 0">دوس على مكانك المفضل وأنا أحسب المشوار من مكانك الحالي (أو من «من» اللي اخترتها تحت) لحد هناك.</p>
+    </div>
     <div id="chat"></div>
     <div class="chips" id="chips"></div>
     <div class="row">
@@ -161,8 +229,26 @@ footer{max-width:1180px;margin:auto;padding:0 20px 28px;color:#64748f;font-size:
     <p class="muted" id="noRoutes" style="display:none">مش لاقي خط بالاسم ده 🤔 جرّب اسم منطقة تانية.</p>
     <p class="muted">⚠️ أسماء المحطات والوقفات دي أمثلة تقريبية لتوضيح الفكرة (example stops) — اسأل السواق أو أهل المنطقة عن الوقفة المضبوطة. الأجرة اللي فوق رسمية ديسمبر 2026.</p>
   </section>
+
+  <section class="card full" id="sec-report">
+    <h2>⚠️ لقيت غلطة؟ بلّغنا</h2>
+    <p class="muted">أجرة غلط، خط مش موجود، محطة اتغيرت؟ اكتبها هنا وابعتها واتساب أو إيميل، أو انسخها. مفيش سيرفر — البلاغ بيتبعت من موبايلك إنت.</p>
+    <div class="formgrid">
+      <div><label class="fl" for="repType">نوع الغلطة</label>
+        <select id="repType" style="width:100%"><option>أجرة غلط</option><option>خط / روت غلط</option><option>محطة / وقفة غلط</option><option>مكان ناقص</option><option>حاجة تانية</option></select></div>
+      <div><label class="fl" for="repLine">الخط (لو ليه علاقة)</label><select id="repLine" style="width:100%"><option value="">— مش خط معين —</option></select></div>
+      <div class="wide"><label class="fl" for="repPlace">المكان</label><input id="repPlace" style="width:100%" placeholder="مثال: شارع الأمين، عند بنك الإسكان"></div>
+      <div class="wide"><label class="fl" for="repDetails">إيه الصح؟</label><textarea id="repDetails" rows="3" style="width:100%" placeholder="مثال: الأجرة بقت 7 جنيه من أول الشهر، أو الخط بيعدي من شارع تاني…"></textarea></div>
+    </div>
+    <div class="toolbar">
+      <button id="repWa">📲 ابعت واتساب</button>
+      <button id="repMail" class="alt">✉️ ابعت إيميل</button>
+      <button id="repCopy" class="ghost">📋 انسخ البلاغ</button>
+    </div>
+    <p class="muted" id="repMsg"></p>
+  </section>
 </main>
-<footer>Microbus Port Said — فكرة ستيفن لتوفير فلوس التاكسي. الأجرة رسمية (ديسمبر 2026)، والمحطات أمثلة تقريبية. اتأكد من اليافطة واسأل السواق قبل ما تركب.</footer>
+<footer>📴 <b>من غير نت:</b> التطبيق ملف واحد، فبعد ما يفتح مرة بيشتغل أوفلاين (الخريطة والخطوط والأجرة جواه). عشان تثبّته: من المتصفح دوس «إضافة إلى الشاشة الرئيسية / Add to Home Screen» أو زرار «ثبّت التطبيق» فوق لو ظهر.<br>Microbus Port Said — فكرة ستيفن لتوفير فلوس التاكسي. الأجرة رسمية (ديسمبر 2026)، والمحطات أمثلة تقريبية. اتأكد من اليافطة واسأل السواق قبل ما تركب.</footer>
 
 <script>
 "use strict";
@@ -515,7 +601,7 @@ document.getElementById("calc").onclick=()=>{
   const t=findTrip(P[a].near||a,P[b].near||b);
   const hl=t&&t.legs?[...new Set([a].concat(t.legs.flatMap(r=>r.via),[b]))]:[];
   drawMap(hl,t&&t.legs?t.legs:null);if(hl.length)fitBounds(hl);
-  lastAnswer=describeTrip(a,b);
+  lastAnswer=describeTrip(a,b);window.__lastTrip={from:a,to:b,text:lastAnswer};
 };
 
 /* ---------- Chat AI (rule-based) ---------- */
@@ -574,7 +660,8 @@ function suggestPlaces(text){
 }
 function answerTrip(){
   const a=state.from,b=state.to;
-  addMsg(describeTrip(a,b),"bot");
+  const txt=describeTrip(a,b);window.__lastTrip={from:a,to:b,text:txt};
+  addMsg(txt,"bot");
   const t=findTrip(P[a].near||a,P[b].near||b);
   const hl=t&&t.legs?[...new Set([a].concat(t.legs.flatMap(r=>r.via),[b]))]:[];
   drawMap(hl,t&&t.legs?t.legs:null);if(hl.length)fitBounds(hl);
@@ -662,8 +749,8 @@ document.querySelectorAll(".tab").forEach(tab=>{
     document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
     tab.classList.add("active");
     const v=tab.dataset.view;
-    const show={all:["sec-ai","sec-map","sec-fares","sec-routes"],ai:["sec-ai","sec-map"],routes:["sec-routes","sec-map"],fares:["sec-fares"]}[v];
-    ["sec-ai","sec-map","sec-fares","sec-routes"].forEach(id=>{
+    const show={all:["sec-ai","sec-map","sec-fares","sec-routes","sec-report"],ai:["sec-ai","sec-map"],routes:["sec-routes","sec-map"],fares:["sec-fares","sec-report"],report:["sec-report"]}[v];
+    ["sec-ai","sec-map","sec-fares","sec-routes","sec-report"].forEach(id=>{
       document.getElementById(id).style.display=show.includes(id)?"":"none";
     });
     applyView();document.getElementById(show[0]).scrollIntoView({behavior:"smooth",block:"start"});
@@ -671,6 +758,144 @@ document.querySelectorAll(".tab").forEach(tab=>{
 });
 
 addMsg("أهلاً بيك في ميكروباص بورسعيد 🚌\nأنا هقولك تركب إيه وبكام، بدل تاكسي 22-33 جنيه.\n\nإنت فين دلوقتي؟","bot");
+</script>
+<script>
+/* ---------- GPS / Share / Favourites / Night / Report / Offline ---------- */
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* Night mode (persisted) */
+const themeBtn=$("themeBtn");
+function applyTheme(t){document.documentElement.dataset.theme=t;themeBtn.textContent=t==="dark"?"☀️ وضع نهاري":"🌙 وضع ليلي";try{localStorage.setItem("mb-theme",t)}catch(e){}}
+applyTheme(document.documentElement.dataset.theme==="dark"?"dark":"light");
+themeBtn.onclick=()=>applyTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+
+/* Online / offline status + install hint */
+const net=$("netStatus");
+function netUpdate(){const on=navigator.onLine;net.textContent=on?"🟢 متصل":"📴 أوفلاين — شغال عادي";net.classList.toggle("off",!on);}
+window.addEventListener("online",netUpdate);window.addEventListener("offline",netUpdate);netUpdate();
+let deferredInstall=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").style.display="";});
+$("installBtn").onclick=async()=>{if(!deferredInstall)return;deferredInstall.prompt();try{await deferredInstall.userChoice}catch(e){}deferredInstall=null;$("installBtn").style.display="none";};
+window.addEventListener("appinstalled",()=>{$("installBtn").style.display="none";addMsg("اتثبّت التطبيق 🎉 هتلاقيه على الشاشة الرئيسية، وبيشتغل من غير نت.","bot");});
+/* Service worker when hosted (GitHub Pages): caches app for true offline.
+   In a single-file preview there is no sw.js, so this fails quietly and the
+   embedded single file still works offline after load. */
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){
+  navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+
+/* GPS: I am here -> nearest place/stop, set as From */
+function havKm(a,b,c,d){const R=6371,t=x=>x*Math.PI/180;const h=Math.sin(t(c-a)/2)**2+Math.cos(t(a))*Math.cos(t(c))*Math.sin(t(d-b)/2)**2;return 2*R*Math.asin(Math.sqrt(h));}
+$("gpsBtn").onclick=()=>{
+  if(!navigator.geolocation){addMsg("المتصفح ده مش بيدعم GPS 📍 اكتب مكانك وأنا أكمل معاك.","bot");return;}
+  const btn=$("gpsBtn");btn.disabled=true;btn.textContent="📍 بيدوّر على مكانك…";
+  navigator.geolocation.getCurrentPosition(pos=>{
+    btn.disabled=false;btn.textContent="📍 أنا هنا (GPS)";
+    const {latitude:la,longitude:lo,accuracy}=pos.coords;
+    let best=null,bestStop=null;
+    Object.values(P).forEach(pl=>{
+      if(pl.lat==null||pl.lng==null)return;
+      const d=havKm(la,lo,pl.lat,pl.lng);
+      if(!best||d<best.d)best={id:pl.id,d};
+      if(!pl.gaz&&(!bestStop||d<bestStop.d))bestStop={id:pl.id,d};
+    });
+    if(!best){addMsg("مش عارف أحدد مكانك 🤔 اكتب اسم المنطقة.","bot");return;}
+    const fmtD=d=>d<1?Math.round(d*1000)+" متر":d.toFixed(1)+" كم";
+    state.from=best.id;fromSel.value=best.id;
+    addMsg("📍 لقيتك! إنت قريب من "+P[best.id].ar+" (حوالي "+fmtD(best.d)+")"+
+      (bestStop&&bestStop.id!==best.id?"\nأقرب وقفة ميكروباص: "+P[bestStop.id].ar+" (حوالي "+fmtD(bestStop.d)+")":"")+
+      "\nحطيتها مكان البداية ✅ عايز تروح فين؟","bot");
+    gotoPlace(best.id);
+    const tip=$("mapTip");tip.style.display="block";
+    tip.textContent="📍 إنت هنا تقريباً — أقرب مكان: "+P[best.id].ar+(bestStop?" · أقرب وقفة: "+P[bestStop.id].ar:"");
+  },err=>{
+    btn.disabled=false;btn.textContent="📍 أنا هنا (GPS)";
+    addMsg(err&&err.code===1
+      ?"مش مسموح بالـGPS 📍 اسمح للموقع من إعدادات المتصفح، أو اكتب مكانك هنا وأنا أكمل."
+      :"الـGPS ما ردش 📍 جرّب تاني بره البيت، أو اكتب اسم المنطقة.","bot");
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+};
+
+/* Share trip (WhatsApp / copy / native) */
+function tripText(){
+  const t=window.__lastTrip;
+  const body=t?t.text:describeTrip(fromSel.value,toSel.value);
+  const url=location.href.split("#")[0];
+  return "🚌 مشواري بميكروباص بورسعيد:\n"+body+"\n\nاعمل مشوارك: "+url;
+}
+async function copyText(txt,okMsg){
+  try{await navigator.clipboard.writeText(txt);addMsg(okMsg,"bot");return true;}
+  catch(e){
+    const ta=document.createElement("textarea");ta.value=txt;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    let ok=false;try{ok=document.execCommand("copy")}catch(_){}
+    ta.remove();addMsg(ok?okMsg:"مش عارف أنسخ 🤔 انسخ النص يدوياً.", "bot");return ok;
+  }
+}
+$("shareWa").onclick=()=>window.open("https://wa.me/?text="+encodeURIComponent(tripText()),"_blank","noopener");
+$("shareCopy").onclick=()=>copyText(tripText(),"اتنسخ المشوار 📋 الصقه لأي حد.");
+if(navigator.share){const b=$("shareNative");b.style.display="";b.onclick=()=>navigator.share({title:"ميكروباص بورسعيد",text:tripText()}).catch(()=>{});}
+
+/* Favourites: home / school / work / custom (localStorage) */
+const favPlace=$("favPlace");
+Object.values(P).slice().sort((a,b)=>a.ar.localeCompare(b.ar,"ar")).forEach(pl=>favPlace.add(new Option(pl.ar+" · "+pl.en,pl.id)));
+let favs=store.get("mb-favs",{home:null,school:null,work:null,custom:[]});
+if(!Array.isArray(favs.custom))favs.custom=[];
+const SLOTS=[["home","🏠 البيت"],["school","🎓 المدرسة / الجامعة"],["work","💼 الشغل"]];
+function goFav(id,label){
+  if(!id||!P[id]){addMsg("لسه ما حفظتش "+label+" ⭐ اختار المكان من تحت ودوس «احفظ».","bot");$("favSlot").focus();return;}
+  const from=state.from||fromSel.value;
+  if(from===id){addMsg("إنت أصلاً عند "+label+" ("+P[id].ar+") 😄","bot");return;}
+  addMsg("⭐ رايح "+label+": "+P[id].ar,"me");
+  state.from=from;state.to=id;answerTrip();
+}
+function renderFavs(){
+  const box=$("favChips");box.innerHTML="";
+  SLOTS.forEach(([slot,label])=>{
+    const b=document.createElement("button");b.className="favchip"+(favs[slot]?" set":"");
+    b.textContent=label+(favs[slot]&&P[favs[slot]]?" · "+P[favs[slot]].ar:" — احفظه");
+    b.onclick=()=>goFav(favs[slot],label);box.appendChild(b);
+  });
+  favs.custom.forEach((c,i)=>{
+    const b=document.createElement("button");b.className="favchip set";
+    b.innerHTML="⭐ "+c.name+(P[c.id]?" · "+P[c.id].ar:"")+" <span class='del' title='امسح'>✕</span>";
+    b.onclick=e=>{
+      if(e.target.classList.contains("del")){favs.custom.splice(i,1);store.set("mb-favs",favs);renderFavs();return;}
+      goFav(c.id,c.name);
+    };
+    box.appendChild(b);
+  });
+}
+$("favSlot").onchange=e=>{$("favName").style.display=e.target.value==="custom"?"":"none";};
+$("favSave").onclick=()=>{
+  const slot=$("favSlot").value,id=favPlace.value;
+  if(slot==="custom"){
+    const name=$("favName").value.trim()||P[id].ar;
+    favs.custom.push({name,id});addMsg("اتحفظ ⭐ "+name+" = "+P[id].ar,"bot");
+  }else{
+    favs[slot]=id;
+    addMsg("اتحفظ ⭐ "+SLOTS.find(x=>x[0]===slot)[1]+" = "+P[id].ar,"bot");
+  }
+  store.set("mb-favs",favs);renderFavs();
+};
+renderFavs();
+
+/* Report wrong fare/route (no backend: WhatsApp / mailto / copy) */
+const repLine=$("repLine");
+LINES.forEach(l=>repLine.add(new Option(l.name,l.name)));
+function reportText(){
+  const type=$("repType").value,line=repLine.value,place=$("repPlace").value.trim(),det=$("repDetails").value.trim();
+  if(!det&&!place){$("repMsg").textContent="اكتب المكان أو إيه الصح الأول ✍️";return null;}
+  $("repMsg").textContent="";
+  return "⚠️ بلاغ من تطبيق ميكروباص بورسعيد\nنوع الغلطة: "+type+(line?"\nالخط: "+line:"")+(place?"\nالمكان: "+place:"")+(det?"\nإيه الصح: "+det:"")+"\n"+location.href.split("#")[0];
+}
+$("repWa").onclick=()=>{const t=reportText();if(t)window.open("https://wa.me/?text="+encodeURIComponent(t),"_blank","noopener");};
+$("repMail").onclick=()=>{const t=reportText();if(t)location.href="mailto:stevenhady440@gmail.com?subject="+encodeURIComponent("بلاغ ميكروباص بورسعيد — "+$("repType").value)+"&body="+encodeURIComponent(t);};
+$("repCopy").onclick=async()=>{const t=reportText();if(t){await copyText(t,"اتنسخ البلاغ 📋");$("repMsg").textContent="اتنسخ البلاغ 📋 الصقه في أي مكان.";}};
+})();
 </script>
 </body>
 </html>
