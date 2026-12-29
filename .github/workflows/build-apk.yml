@@ -1,0 +1,64 @@
+name: Build APK
+
+# Every web change (index.html) rebuilds the APK and updates the
+# "latest" GitHub Release asset automatically.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "logo.svg"
+      - "android/**"
+      - ".github/workflows/build-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install SDK packages
+        run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Build APK
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          VERSION_NAME: "1.${{ github.run_number }}"
+        run: |
+          # versionCode must beat the first manual APK (1) so phones update
+          export VERSION_CODE=$((VERSION_CODE + 100))
+          bash android/build-apk.sh
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: microbus-portsaid-apk
+          path: microbus-portsaid.apk
+
+      - name: Publish to "latest" release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if ! gh release view latest >/dev/null 2>&1; then
+            gh release create latest \
+              --title "Microbus Port Said (latest)" \
+              --notes "Latest APK, rebuilt automatically on every web update. Download microbus-portsaid.apk and install (allow unknown sources)."
+          fi
+          gh release upload latest microbus-portsaid.apk --clobber
